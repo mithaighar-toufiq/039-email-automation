@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#039 Email Automation — Intermediate</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header>
+<svg class="logo" viewBox="0 0 64 64" aria-label="Mail automation logo"><rect x="5" y="14" width="54" height="38" rx="5" fill="#eaf6f2"/><path d="M7 18 L32 38 L57 18" fill="none" stroke="#0d7a66" stroke-width="4"/><circle cx="50" cy="12" r="9" fill="#ffb020"/><path d="M50 7v5l4 3" stroke="#17302c" stroke-width="3" fill="none"/></svg>
+<div><h1>#039 Email Automation <span class="badge">Intermediate</span> <span class="sim">SIMULATION</span></h1>
+<p class="sub">Build templates, manage recipients, schedule campaigns and watch a <strong>simulated</strong> send log. <strong>No real email is ever sent</strong> — there is no mail server, no SMTP and no network call in this page. Everything is stored only in your browser.</p></div>
+</header>
+<main>
+<section class="card"><h2>1 · Templates</h2>
+<p class="hint">Use placeholders <code>{{name}}</code> and <code>{{email}}</code>; they are filled per recipient in the preview and simulated log.</p>
+<label for="tName">Template name</label><input id="tName" placeholder="Welcome mail">
+<label for="tSubject">Subject</label><input id="tSubject" placeholder="Welcome, {{name}}!">
+<label for="tBody">Body</label><textarea id="tBody" placeholder="Hi {{name}}, thanks for joining."></textarea>
+<p class="err" id="tErr"></p>
+<div class="row"><button class="primary" id="addTemplate">Save template</button>
+<button id="sampleTemplate">Load sample template</button></div>
+<div id="templates" style="margin-top:14px"></div>
+</section>
+<section class="card"><h2>2 · Recipients</h2>
+<label for="rName">Name</label><input id="rName" placeholder="Asha">
+<label for="rEmail">Email</label><input id="rEmail" placeholder="asha@example.com">
+<p class="err" id="rErr"></p>
+<div class="row"><button class="primary" id="addRecipient">Add recipient</button></div>
+<label for="bulk">Bulk import — one per line: <code>Name, email</code></label>
+<textarea id="bulk" placeholder="Ravi, ravi@example.com&#10;Meera, meera@example.com"></textarea>
+<div class="row"><button id="importBulk">Import lines</button><button id="samplePeople">Load sample recipients</button></div>
+<p class="ok" id="rOk"></p>
+<div id="recipients" style="margin-top:8px"></div>
+</section>
+<section class="card"><h2>3 · Campaign &amp; schedule queue</h2>
+<label for="cTemplate">Template</label><select id="cTemplate"></select>
+<label for="cWhen">Send at (simulated schedule)</label><input id="cWhen" type="datetime-local">
+<p class="err" id="cErr"></p>
+<div class="row"><button class="primary" id="queueBtn">Add to schedule queue</button>
+<button id="sendNowBtn">Simulate send now</button></div>
+<h2 style="margin-top:20px;font-size:16px">Personalised preview (first recipient)</h2>
+<div class="preview" id="preview">Add a template and a recipient to preview.</div>
+<h2 style="margin-top:20px;font-size:16px">Schedule queue</h2>
+<div id="queue"></div>
+</section>
+<section class="card"><h2>4 · Simulated send log</h2>
+<div class="stats">
+<div class="stat"><b id="sTemplates">0</b><span>Templates</span></div>
+<div class="stat"><b id="sRecipients">0</b><span>Recipients</span></div>
+<div class="stat"><b id="sQueued">0</b><span>Queued</span></div>
+<div class="stat"><b id="sSimulated">0</b><span>Simulated sends</span></div>
+</div>
+<p class="hint">Every entry below is a local simulation record. "Simulated" means the message was rendered and logged here — it was <strong>not</strong> delivered to any inbox.</p>
+<div id="log"></div>
+<div class="row"><button class="danger" id="clearLog">Clear log</button></div>
+</section>
+</main>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script></body></html>
